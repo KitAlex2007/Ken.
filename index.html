@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome Home, Ken</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="top-bar">
+    <div class="top-title" id="ui-title">Welcome Home, Ken</div>
+    <div class="controls-group">
+      <div class="control-block">
+        <span class="control-label" id="label-time">TIME</span>
+        <div class="pill-group" id="time-controls">
+          <button class="pill-btn" data-time="morning" id="btn-morning">Morning</button>
+          <button class="pill-btn active" data-time="afternoon" id="btn-afternoon">Afternoon</button>
+          <button class="pill-btn" data-time="sunset" id="btn-sunset">Sunset</button>
+          <button class="pill-btn" data-time="night" id="btn-night">Night</button>
+        </div>
+      </div>
+
+      <div class="control-block">
+        <span class="control-label" id="label-car">CAR</span>
+        <div class="car-swatches" id="car-controls">
+          <button class="swatch-btn active" data-color="#ef4444" data-roof="#b91c1c" style="background:#ef4444;" aria-label="Red Car"></button>
+          <button class="swatch-btn" data-color="#3b82f6" data-roof="#1d4ed8" style="background:#3b82f6;" aria-label="Blue Car"></button>
+          <button class="swatch-btn" data-color="#10b981" data-roof="#047857" style="background:#10b981;" aria-label="Green Car"></button>
+          <button class="swatch-btn" data-color="#f59e0b" data-roof="#b45309" style="background:#f59e0b;" aria-label="Amber Car"></button>
+          <button class="swatch-btn" data-color="#a855f7" data-roof="#7e22ce" style="background:#a855f7;" aria-label="Purple Car"></button>
+        </div>
+      </div>
+
+      <button class="action-btn" id="btn-lang">RU / EN</button>
+      <button class="action-btn" id="btn-mute" aria-label="Toggle Sound">🔊</button>
+      <button class="action-btn primary" id="btn-replay" id="ui-replay">Replay</button>
+    </div>
+  </div>
+
+  <main class="stage-container" id="stage">
+    <canvas id="snow-canvas"></canvas>
+
+    <!-- STAGE 1: Hospital to Home Journey -->
+    <section class="scene stage-1 active" id="stage-1">
+      <div class="sky-backdrop">
+        <div class="sun-moon"></div>
+        <div class="aurora"></div>
+        <div class="stars"></div>
+      </div>
+
+      <div class="distant-hills"></div>
+      <div class="snow-ground"></div>
+      <div class="road-strip"></div>
+
+      <!-- Warm House on Left -->
+      <div class="house-structure">
+        <div class="house-roof"></div>
+        <div class="house-body">
+          <div class="house-window warm"></div>
+          <div class="house-door-frame">
+            <div class="house-door" id="stage1-door"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hospital with Russian Flag on Right -->
+      <div class="hospital-structure">
+        <div class="flag-pole">
+          <div class="russian-flag">
+            <div class="flag-stripe white"></div>
+            <div class="flag-stripe blue"></div>
+            <div class="flag-stripe red"></div>
+          </div>
+        </div>
+        <div class="hospital-roof">
+          <div class="red-cross">+</div>
+        </div>
+        <div class="hospital-body">
+          <div class="hospital-label" id="hospital-sign">HOSPITAL</div>
+          <div class="hospital-windows">
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Drivable Car -->
+      <div class="car-wrapper at-hospital" id="car-entity" role="button" tabindex="0">
+        <div class="floating-hint" id="hint-move">
+          <span class="hint-text">Press to move</span>
+          <span class="hint-arrow">↓</span>
+        </div>
+        <svg class="car-svg" viewBox="0 0 180 82" width="176" height="80">
+          <ellipse cx="90" cy="75" rx="74" ry="6" fill="rgba(0,0,0,0.28)" />
+          <path class="car-body-fill" d="M22,52 L32,30 C36,23 45,20 56,20 L116,20 C127,20 135,24 141,32 L158,42 C164,45 167,50 167,56 L167,64 L16,64 L16,58 C16,55 18,53 22,52 Z" fill="var(--car-color)" stroke="#1e293b" stroke-width="2.5" />
+          <path class="car-roof-fill" d="M46,24 L112,24 L126,38 L38,38 Z" fill="var(--car-roof)" opacity="0.55" />
+          <path d="M48,26 L77,26 L77,37 L41,37 Z" fill="#e0f2fe" stroke="#334155" stroke-width="1.8" />
+          <path d="M83,26 L110,26 L121,37 L83,37 Z" fill="#e0f2fe" stroke="#334155" stroke-width="1.8" />
+          <circle cx="48" cy="64" r="13" fill="#1e293b" stroke="#0f172a" stroke-width="2" />
+          <circle cx="48" cy="64" r="6" fill="#cbd5e1" />
+          <circle cx="136" cy="64" r="13" fill="#1e293b" stroke="#0f172a" stroke-width="2" />
+          <circle cx="136" cy="64" r="6" fill="#cbd5e1" />
+          <rect x="157" y="47" width="8" height="7" rx="2" fill="#fef08a" />
+          <rect x="17" y="47" width="7" height="7" rx="2" fill="#fb7185" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- STAGE 2: Front Door & Golden Key -->
+    <section class="scene stage-2" id="stage-2">
+      <div class="porch-backdrop"></div>
+      <div class="porch-snow"></div>
+
+      <div class="door-scene-card">
+        <div class="front-door-panel" id="front-door-panel">
+          <div class="door-glass"></div>
+          <div class="door-knob"></div>
+        </div>
+
+        <div class="welcome-mat-area">
+          <div class="welcome-mat">
+            <span id="mat-text">WELCOME</span>
+          </div>
+          <button class="pill-action" id="btn-find-key">Press here</button>
+        </div>
+
+        <div class="key-slot hidden" id="key-slot">
+          <div class="golden-key" id="golden-key" role="button" tabindex="0">
+            <svg viewBox="0 0 96 42" width="86" height="38">
+              <circle cx="20" cy="21" r="13" fill="none" stroke="#f59e0b" stroke-width="6" />
+              <rect x="33" y="18" width="48" height="6" rx="2" fill="#fbbf24" stroke="#b45309" stroke-width="1.5" />
+              <rect x="64" y="24" width="5" height="9" fill="#fbbf24" />
+              <rect x="74" y="24" width="5" height="11" fill="#fbbf24" />
+            </svg>
+          </div>
+          <div class="key-instruction" id="key-instruction">Use it to open the door</div>
+          <button class="pill-action primary hidden" id="btn-open-door">Open Door</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 3: Cozy Apartment Celebration -->
+    <section class="scene stage-3" id="stage-3">
+      <div class="room-wall"></div>
+      <div class="room-wainscoting"></div>
+      <div class="room-floor"></div>
+      <div class="room-darkness-overlay" id="room-darkness"></div>
+
+      <!-- Snowy Window on Top Left -->
+      <div class="apt-window" id="apt-window">
+        <canvas id="window-snow-canvas"></canvas>
+        <div class="window-frame-h"></div>
+        <div class="window-frame-v"></div>
+      </div>
+
+      <!-- Bunting Banner ("Welcome home" / "Ken") -->
+      <div class="bunting-banner" id="bunting-banner">
+        <div class="bunting-string"></div>
+        <div class="bunting-row" id="bunting-row-1"></div>
+        <div class="bunting-row" id="bunting-row-2"></div>
+      </div>
+
+      <!-- Larger Floating Balloons -->
+      <div class="balloons-cluster" id="balloons-cluster">
+        <div class="balloon" style="background:#f43f5e; animation-delay:0s;"></div>
+        <div class="balloon" style="background:#fbbf24; animation-delay:0.4s;"></div>
+        <div class="balloon" style="background:#38bdf8; animation-delay:0.8s;"></div>
+        <div class="balloon" style="background:#34d399; animation-delay:1.2s;"></div>
+        <div class="balloon" style="background:#c084fc; animation-delay:1.6s;"></div>
+      </div>
+
+      <!-- High Party Poppers Aligned with Balloons on Left & Right -->
+      <div class="party-popper left" data-popper="left" title="Pop Confetti!">
+        <svg viewBox="0 0 64 64" width="100%" height="100%">
+          <polygon points="8,56 26,16 48,38" fill="#f59e0b" stroke="#b45309" stroke-width="2.5" />
+          <line x1="19" y1="32" x2="36" y2="49" stroke="#ef4444" stroke-width="4" />
+          <circle cx="49" cy="14" r="3.4" fill="#ec4899" />
+          <circle cx="35" cy="9" r="3.4" fill="#3b82f6" />
+          <circle cx="55" cy="27" r="3.4" fill="#10b981" />
+        </svg>
+      </div>
+
+      <div class="party-popper right" data-popper="right" title="Pop Confetti!">
+        <svg viewBox="0 0 64 64" width="100%" height="100%" style="transform: scaleX(-1);">
+          <polygon points="8,56 26,16 48,38" fill="#8b5cf6" stroke="#5b21b6" stroke-width="2.5" />
+          <line x1="19" y1="32" x2="36" y2="49" stroke="#fbbf24" stroke-width="4" />
+          <circle cx="49" cy="14" r="3.4" fill="#f43f5e" />
+          <circle cx="35" cy="9" r="3.4" fill="#38bdf8" />
+          <circle cx="55" cy="27" r="3.4" fill="#10b981" />
+        </svg>
+      </div>
+
+      <!-- Fireplace with Torch Flames -->
+      <div class="fireplace">
+        <div class="mantelpiece"></div>
+        <div class="hearth-opening">
+          <div class="torch-flame-wrap">
+            <div class="torch-flame-outer"></div>
+            <div class="torch-flame-inner"></div>
+          </div>
+          <div class="torch-flame-wrap side-torch">
+            <div class="torch-flame-outer"></div>
+            <div class="torch-flame-inner"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Refrigerator with Interactive Door & Dancing Items -->
+      <div class="fridge-wrap" id="fridge-wrap">
+        <div class="fridge-body">
+          <div class="fridge-interior">
+            <div class="fridge-item dancing-item" data-item="milk" title="Milk">
+              <div class="item-bubble hidden">welcome home ~</div>
+              <div class="milk-carton">🥛</div>
+            </div>
+            <div class="fridge-item dancing-item" data-item="nuts" title="Nuts">
+              <div class="item-bubble hidden">welcome home ~</div>
+              <div class="nuts-bowl">🥜</div>
+            </div>
+            <div class="fridge-item dancing-item" data-item="potato" title="Raw Sweet Potato">
+              <div class="item-bubble hidden">welcome home ~</div>
+              <div class="raw-potato">🍠</div>
+            </div>
+            <div class="fridge-item dancing-item" data-item="water" title="Water Bottle">
+              <div class="item-bubble hidden">welcome home ~</div>
+              <div class="water-bottle">💧</div>
+            </div>
+          </div>
+          <div class="fridge-door" id="fridge-door" title="Click to toggle door">
+            <div class="fridge-handle"></div>
+          </div>
+        </div>
+        <button class="mini-pill" id="btn-toggle-fridge">Open fridge</button>
+      </div>
+
+      <!-- White Cat with Head Cleanly Above Body -->
+      <div id="white-cat" class="cat-spot" role="button" tabindex="0" aria-label="Pet the White Cat">
+        <div id="cat-bubble" class="cat-bubble hidden">Meow! Welcome home!</div>
+        <div class="cat-assembly">
+          <div class="cat-head-group">
+            <svg viewBox="0 0 96 66" width="76" height="52">
+              <polygon points="16,28 22,6 36,20" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+              <polygon points="80,28 74,6 60,20" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+              <polygon points="20,25 24,11 33,20" fill="#fbcfe8" />
+              <polygon points="76,25 72,11 63,20" fill="#fbcfe8" />
+              <ellipse cx="48" cy="38" rx="28" ry="23" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+              <g id="cat-eyes-normal">
+                <circle cx="37" cy="36" r="3.4" fill="#1e293b" />
+                <circle cx="59" cy="36" r="3.4" fill="#1e293b" />
+              </g>
+              <g id="cat-eyes-happy" class="hidden">
+                <path d="M32,37 Q37,31 42,37" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" />
+                <path d="M54,37 Q59,31 64,37" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" />
+              </g>
+              <polygon points="45,42 51,42 48,46" fill="#f472b6" />
+              <path d="M42,48 Q48,53 54,48" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" />
+              <ellipse cx="30" cy="43" rx="4.2" ry="2.6" fill="#fbcfe8" />
+              <ellipse cx="66" cy="43" rx="4.2" ry="2.6" fill="#fbcfe8" />
+            </svg>
+          </div>
+          <div class="cat-body-group">
+            <svg viewBox="0 0 112 52" width="88" height="40">
+              <path d="M76,34 Q102,24 96,8" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" />
+              <ellipse cx="52" cy="30" rx="28" ry="18" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+              <ellipse cx="38" cy="43" rx="8" ry="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8" />
+              <ellipse cx="66" cy="43" rx="8" ry="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floor Lamp on Right -->
+      <div class="floor-lamp-wrap" id="floor-lamp-wrap">
+        <button class="mini-pill lamp-btn" id="btn-toggle-lamp">Turn it off</button>
+        <div class="lamp-shade"></div>
+        <div class="lamp-pole"></div>
+        <div class="lamp-base"></div>
+      </div>
+
+      <!-- Celebration Table with Sweet Potato Cake, Roasted Sweet Potatoes & Gift with Bow -->
+      <div class="celebration-table">
+        <div class="table-top">
+          <!-- Roasted Sweet Potatoes Plate -->
+          <div class="roasted-plate-station">
+            <div class="roasted-label" id="roasted-label">Roasted Sweet Potatoes</div>
+            <div class="plate-surface" id="roasted-plate">
+              <button class="roasted-piece" data-piece="0" title="Eat roasted sweet potato">🍠</button>
+              <button class="roasted-piece" data-piece="1" title="Eat roasted sweet potato">🍠</button>
+              <button class="roasted-piece" data-piece="2" title="Eat roasted sweet potato">🍠</button>
+            </div>
+          </div>
+
+          <!-- Layered Sweet Potato Cake & Candle -->
+          <div class="cake-station">
+            <div class="cake-controls">
+              <button class="mini-pill" id="btn-blow-candle">Blow</button>
+              <button class="mini-pill hidden" id="btn-cut-cake">Cut</button>
+            </div>
+            <div class="cake-stack" id="cake-stack">
+              <div class="cake-candle" id="cake-candle">
+                <div class="candle-flame" id="candle-flame"></div>
+              </div>
+              <div class="cake-layer top-layer"></div>
+              <div class="cake-layer mid-layer"></div>
+              <div class="cake-layer base-layer"></div>
+              <div class="cake-slice hidden" id="cake-slice" role="button" tabindex="0" title="Eat slice">🍰</div>
+            </div>
+            <div class="cake-plate"></div>
+          </div>
+
+          <!-- Gift Box with Ribbon Bow -->
+          <div class="gift-station">
+            <button class="mini-pill" id="btn-open-gift">Open</button>
+            <div class="gift-box-wrap" id="gift-box-wrap" role="button" tabindex="0">
+              <svg viewBox="0 0 88 84" width="82" height="78">
+                <rect x="14" y="32" width="60" height="46" rx="5" fill="#ef4444" stroke="#991b1b" stroke-width="2.5" />
+                <rect x="39" y="32" width="10" height="46" fill="#fbbf24" />
+                <g class="gift-lid" id="gift-lid">
+                  <rect x="10" y="21" width="68" height="13" rx="4" fill="#dc2626" stroke="#991b1b" stroke-width="2.5" />
+                  <rect x="39" y="21" width="10" height="13" fill="#fbbf24" />
+                  <!-- Ribbon Bow -->
+                  <polygon points="41,21 29,31 35,32 44,23" fill="#f59e0b" />
+                  <polygon points="47,21 59,31 53,32 44,23" fill="#f59e0b" />
+                  <path d="M44,21 C25,5 16,21 44,21 Z" fill="#fbbf24" stroke="#d97706" stroke-width="2" />
+                  <path d="M44,21 C63,5 72,21 44,21 Z" fill="#fbbf24" stroke="#d97706" stroke-width="2" />
+                  <circle cx="44" cy="21" r="4.8" fill="#fef08a" stroke="#d97706" stroke-width="1.8" />
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="table-legs">
+          <div class="leg left-leg"></div>
+          <div class="leg right-leg"></div>
+        </div>
+      </div>
+
+      <!-- Envelope & Final Letter Modal -->
+      <div class="letter-modal hidden" id="letter-modal">
+        <div class="letter-card">
+          <button class="close-letter-btn" id="btn-close-letter">✕</button>
+          <div class="envelope-stage" id="envelope-stage">
+            <div class="envelope-box" id="envelope-box" role="button" tabindex="0">
+              <div class="envelope-flap"></div>
+              <div class="envelope-label" id="envelope-label">Tap to open envelope</div>
+            </div>
+          </div>
+          <div class="letter-paper hidden" id="letter-paper">
+            <h3 id="letter-heading">Welcome Home, Ken</h3>
+            <p class="letter-para" id="letter-p1">The winter snow kept falling outside while we waited for your safe return.</p>
+            <p class="letter-para" id="letter-p2">Every light in the room is warm tonight, with sweet potato treats and memories waiting for you.</p>
+            <p class="letter-para" id="letter-p3">Rest easy, enjoy the celebration, and know that you are always home.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/sound.js"></script>
+  <script src="js/snow.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
